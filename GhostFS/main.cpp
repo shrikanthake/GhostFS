@@ -2,7 +2,7 @@
 #include <iostream>
 
 int wmain(int argc, wchar_t* argv[]) {
-    // Quick ADS write test — paste inside wmain()
+    // Quick ADS write test — paste inside wmain().
     HANDLE h = CreateFileW(
         L"test.txt:ghost_test",   // ADS syntax
         GENERIC_WRITE, 0, NULL,
