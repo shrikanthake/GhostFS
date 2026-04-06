@@ -229,5 +229,16 @@ namespace ghostfs
         CloseHandle(fileHandle);
         return true;
     }
+
+    std::wstring BuildStreamPath(std::wstring& filePath, std::wstring& streamName)
+    {
+        // NTFS ADS syntax is simply "filename:streamname".
+        // The colon is the separator. Stream names can be almost anything
+        // except a few reserved characters. We prefix with "ghost_" by
+        // convention so our streams are identifiable and do not accidentally
+        // collide with system streams (like Zone.Identifier, which Windows
+        // uses to mark files downloaded from the internet).
+        return filePath + L":" + streamName;
+    }
 }//namespace ghostfs
 

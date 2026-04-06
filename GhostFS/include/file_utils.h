@@ -34,4 +34,14 @@ namespace ghostfs
 	// Converts a Win32 error code to a readable string.
 	// We will call this everywhere — Win32 errors are just numbers otherwise.
 	std::wstring GetWin32ErrorString(DWORD errorCode);
+
+	// Builds an NTFS ADS path from a base file path and a stream name.
+	// Example: BuildStreamPath(L"salary.xlsx", L"ghost_data")
+	//          returns L"salary.xlsx:ghost_data"
+	//
+	// This function exists to make stream path construction readable.
+	// A raw string like filePath + L":" + streamName scattered across the
+	// codebase is easy to get wrong (wrong colon, wrong order).
+	// One function means one place to fix if the format ever changes.
+	std::wstring BuildStreamPath(const std::wstring& filePath, const std::wstring& streamName);
 }// namespace ghostfs
