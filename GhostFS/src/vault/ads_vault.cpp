@@ -1,5 +1,36 @@
+#include <windows.h>
 #include "../../include/ads_vault.h"
 #include "../../include/file_utils.h"
+
+typedef LONG NTSTATUS;
+
+typedef struct _IO_STATUS_BLOCK {
+	union {
+		NTSTATUS Status;    // result code — STATUS_SUCCESS = 0, errors are negative
+		PVOID    Pointer;
+	};
+	ULONG_PTR Information;  // for some queries, extra info about the result
+} IO_STATUS_BLOCK, * PIO_STATUS_BLOCK;
+
+typedef struct _FILE_STREAM_INFORMATION {
+	ULONG         NextEntryOffset;       // add this to current pointer to get next entry
+	ULONG         StreamNameLength;      // in bytes, not characters (Unicode = 2 bytes each)
+	LARGE_INTEGER StreamSize;            // actual content size in bytes
+	LARGE_INTEGER StreamAllocationSize;  // rounded up to NTFS cluster boundary (usually 4096)
+	WCHAR         StreamName[1];         // first character of the name — rest follows in memory
+} FILE_STREAM_INFORMATION, * PFILE_STREAM_INFORMATION;
+
+const ULONG FileStreamInformation = 22;
+
+// Function pointer type for NtQueryInformationFile
+typedef NTSTATUS(WINAPI* PFN_NtQueryInformationFile)(
+	HANDLE                 FileHandle,
+	PIO_STATUS_BLOCK       IoStatusBlock,
+	PVOID                  FileInformation,  // buffer we provide; Windows fills it in
+	ULONG                  Length,           // size of our buffer in bytes
+	ULONG                  FileInformationClass  // what we are asking for (22 = streams)
+	);
+
 
 namespace ghostfs
 {

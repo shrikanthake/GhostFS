@@ -21,9 +21,15 @@
     <ClCompile Include="src\vault\file_utils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\vault\ads_vault.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\file_utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ads_vault.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

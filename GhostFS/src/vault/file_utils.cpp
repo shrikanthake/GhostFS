@@ -230,7 +230,7 @@ namespace ghostfs
         return true;
     }
 
-    std::wstring BuildStreamPath(std::wstring& filePath, std::wstring& streamName)
+    std::wstring BuildStreamPath(const std::wstring& filePath, const std::wstring& streamName)
     {
         // NTFS ADS syntax is simply "filename:streamname".
         // The colon is the separator. Stream names can be almost anything
