@@ -105,7 +105,32 @@ int wmain(int argc, wchar_t* argv[]) {
         << std::wstring(visibleContent.begin(), visibleContent.end())
         << L"\"\n";
 
+    // Test ListStreams — store a second stream, then list all
+    std::vector<BYTE> rulesData = { '{', '}' }; // placeholder JSON
+    vault.StoreStream(carrierFile, L"ghost_rules", rulesData, error);
 
+    std::vector<ghostfs::StreamInfo> streams;
+    if (!vault.ListStreams(carrierFile, streams, error)) {
+        std::wcerr << L"ListStreams failed: " << error << L"\n";
+    }
+    else {
+        std::wcout << L"\nStreams on " << carrierFile << L":\n";
+        for (const auto& s : streams)
+            std::wcout << L"  :" << s.streamName << L"  (" << s.sizeBytes << L" bytes)\n";
+    }
+
+    // Test DeleteStream
+    if (!vault.DeleteStream(carrierFile, L"ghost_rules", error))
+        std::wcerr << L"DeleteStream failed: " << error << L"\n";
+    else
+        std::wcout << L"\nghost_rules stream deleted.\n";
+
+    // List again to confirm deletion
+    streams.clear();
+    vault.ListStreams(carrierFile, streams, error);
+    std::wcout << L"Streams remaining after delete:\n";
+    for (const auto& s : streams)
+        std::wcout << L"  :" << s.streamName << L"  (" << s.sizeBytes << L" bytes)\n";
 
     return 0;
 }

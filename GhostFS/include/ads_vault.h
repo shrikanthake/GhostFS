@@ -47,7 +47,7 @@ namespace ghostfs
 		// The default data stream and all other streams are untouched.
 		// Note: this uses a simple delete, not a secure zero-fill.
 		// We will add the secure version in the self-destruct module later.
-		bool DeleteStream(const std::wstring& targetFilePath, const std::wstring& streamName, const std::wstring& outError);
+		bool DeleteStream(const std::wstring& targetFilePath, const std::wstring& streamName, std::wstring& outError);
 	};
 
 }//namespace ghostfs
